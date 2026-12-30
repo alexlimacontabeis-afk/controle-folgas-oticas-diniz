@@ -10,7 +10,7 @@
 /* Identidade visual GVC · Óticas Diniz */
 header{background:linear-gradient(115deg,#a10f13 0%,#ff0100 58%,#d04d52 100%);padding:18px 22px;box-shadow:0 5px 18px #a10f132b;position:relative;overflow:hidden}
 header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff24;border-radius:50%;right:-100px;top:-190px;pointer-events:none}
-.brand-lockup{display:flex;align-items:center;min-width:0;position:relative;z-index:1}.official-logo{display:block;width:min(390px,48vw);max-height:128px;object-fit:contain;object-position:left center}
+.brand-lockup{display:flex;align-items:center;min-width:0;position:relative;z-index:1}.official-logo{display:block;width:min(390px,48vw);max-height:128px;object-fit:contain;object-position:left center}.official-logo-wrap{display:flex;align-items:center;min-height:90px}
 .brand-symbol{width:58px;height:58px;border:2px solid #fff;border-radius:17px;display:grid;place-items:center;flex:none;background:#ffffff16}
 .brand-symbol svg{width:43px;height:43px}
 .brand-copy{min-width:0}.brand-copy strong{display:block;font-size:25px;line-height:1;letter-spacing:2px;font-weight:900}.brand-copy span{display:block;font-size:11px;letter-spacing:2.3px;margin-top:5px;font-weight:700;opacity:.9}.brand-copy small{display:block;margin-top:7px;font-size:12px;opacity:.88;letter-spacing:.2px}
@@ -24,7 +24,7 @@ h2{color:var(--brand-deep)}button{background:var(--brand-red);box-shadow:0 2px 6
 </style></head>
 <body>
 
-<header><div class="brand-lockup"><img class="official-logo" src="https://raw.githubusercontent.com/alexlimacontabeis-afk/controle-folgas-oticas-diniz/main/assets/gvc-logo.webp" alt="GVC Óticas Diniz — Pra ver você feliz. Ilhéus, Itabuna e Feira de Santana"></div><div class="row"><span id="userLabel" class="hint"></span><button id="logout" class="secondary hidden">Sair</button></div></header>
+<header><div class="brand-lockup official-logo-wrap"><img class="official-logo" src="./assets/gvc-logo.webp?v=3" alt="GVC Óticas Diniz — Pra ver você feliz. Ilhéus, Itabuna e Feira de Santana"></div><div class="row"><span id="userLabel" class="hint"></span><button id="logout" class="secondary hidden">Sair</button></div></header>
 <main class="wrap">
 <section id="auth" class="panel"><h2>Acesso ao sistema GVC</h2><p class="muted">Entre com seu e-mail e senha. Usuários autenticados podem consultar; somente o administrador autorizado pode alterar os dados.</p><div class="formgrid"><input id="email" type="email" placeholder="E-mail" autocomplete="username"><input id="password" type="password" placeholder="Senha" autocomplete="current-password"></div><div class="row" style="margin-top:12px"><button id="login">Entrar</button><button id="signup" class="secondary">Criar acesso</button></div><div id="authMsg" class="hint"></div></section>
 <section id="app" class="hidden">
