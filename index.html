@@ -184,10 +184,13 @@ function administrativeLunch(emp,day){
  const name=String(emp.full_name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  if(name==='marcos')return '12:00';
  if(name==='daiane')return '13:00';
- if(name==='joao'||name==='leandro'){
-  const weekday=(day.getDay()+6)%7;
-  const joaoAtEleven=weekday%2===0;
-  return name==='joao'?(joaoAtEleven?'11:00':'13:00'):(joaoAtEleven?'13:00':'11:00');
+ if(name==='leandro'){
+  const weekday=(day.getDay()+6)%7; // segunda=0 ... sexta=4
+  return weekday<=2?'11:00':'13:00';
+ }
+ if(name==='joao'){
+  const weekday=(day.getDay()+6)%7; // segunda=0 ... sexta=4
+  return weekday===0||weekday===2?'13:00':'11:00';
  }
  return '13:00';
 }
