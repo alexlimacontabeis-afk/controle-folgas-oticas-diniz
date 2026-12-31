@@ -87,31 +87,53 @@ function auxiliaryShift(a,day,staff,store){
   if(day.getDay()===0)return {off:true,html:'Descanso semanal'};
   if(employeeOff({id:a.auxiliary_id},day))return {off:true,html:'FOLGA'};
   if(day.getDay()===6)return {html:'08:00–14:00',sub:'6h de trabalho · sem intervalo',hours:6};
+
   const saturday=dateKey(addDays(day,6-day.getDay()));
   const saturdayOff=scheduleOffs.some(x=>x.employee_id===a.auxiliary_id&&x.off_date===saturday);
   const duration=saturdayOff?96:60;
   const covered=staff.find(e=>e.id===a.covered_employee_id);
   let preferred=null;
+
   if(covered){
-    const saved=scheduleOffs;
-    scheduleOffs=saved.filter(x=>!(x.employee_id===covered.id&&x.off_date===dateKey(day)));
-    const base=shiftFor(covered,day,staff,store);
-    scheduleOffs=saved;
-    const match=(base.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
-    if(match)preferred=Number(match[1])*60+Number(match[2]);
+    const isCoveredOff=employeeOff(covered,day);
+    if(isCoveredOff){
+      const saved=scheduleOffs;
+      scheduleOffs=saved.filter(x=>!(x.employee_id===covered.id&&x.off_date===dateKey(day)));
+      const base=shiftFor(covered,day,staff,store);
+      scheduleOffs=saved;
+      const match=(base.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
+      if(match)preferred=Number(match[1])*60+Number(match[2]);
+    }else{
+      const base=shiftFor(covered,day,staff,store);
+      const match=(base.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
+      if(match)preferred=Number(match[1])*60+Number(match[2]);
+    }
   }
+
+  // Todos os intervalos dos colaboradores que efetivamente trabalham na loja
+  // são bloqueios. O auxiliar nunca recebe um horário que coincida com outro almoço.
   const busy=[];
   for(const person of staff){
     if(employeeOff(person,day))continue;
     const sh=shiftFor(person,day,staff,store);
     const m=(sh.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
-    if(m)busy.push([Number(m[1])*60+Number(m[2]),Number(m[3])*60+Number(m[4])]);
+    if(m)busy.push([Number(m[1])*60+Number(m[2]),Number(m[3])*60+Number(m[4]),person.full_name]);
   }
-  const overlaps=t=>busy.some(([a,b])=>t<b&&t+duration>a);
-  const candidates=[preferred,660,720,780,840,876,900].filter((v,i,a)=>v!==null&&a.indexOf(v)===i);
-  const chosen=candidates.find(t=>t>=660&&t+duration<=960&&!overlaps(t));
+  const overlaps=t=>busy.some(([from,to])=>t<to&&t+duration>from);
+
+  // Primeiro tenta o horário de quem está sendo coberto. Se houver conflito,
+  // procura o próximo horário livre em blocos de 15 minutos; só depois
+  // considera horários anteriores, sem sobreposição.
+  const allStarts=[];
+  for(let t=660;t+duration<=960;t+=15)allStarts.push(t);
+  const candidates=preferred===null
+    ? allStarts
+    : [preferred,...allStarts.filter(t=>t>preferred),...allStarts.filter(t=>t<preferred)];
+  const chosen=candidates.find((t,i)=>t>=660&&t+duration<=960&&!overlaps(t)&&candidates.indexOf(t)===i);
+
   if(chosen===undefined){
-    return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:'⚠ Conflito de almoço: ajustar cobertura manualmente',hours:saturdayOff?8.4:9,conflict:true};
+    const conflicts=busy.filter(([from,to])=>from<960&&to>660).map(x=>x[2]);
+    return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:'⚠ Sem intervalo livre sem sobreposição. Verificar cobertura: '+conflicts.join(', '),hours:saturdayOff?8.4:9,conflict:true};
   }
   const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
   return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:(saturdayOff?'8h24 de trabalho':'9h de trabalho')+' · almoço '+fmt(chosen)+'–'+fmt(chosen+duration)+(covered?' · cobertura de '+covered.full_name:' · reforço na loja'),hours:saturdayOff?8.4:9};
