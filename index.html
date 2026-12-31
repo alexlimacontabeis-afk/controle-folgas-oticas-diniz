@@ -259,7 +259,22 @@ $('sideNav').onclick=e=>{
 $('manageBtn').onclick=()=>{if(!isAdmin)return;$('manage').classList.toggle('hidden');$('manageBtn').textContent=$('manage').classList.contains('hidden')?'Gerenciar equipe':'Fechar gerenciamento'};
 $('addEmployee').onclick=async()=>{let name=$('newName').value.trim(),scope=$('newScope').value,sid=storeId==='all'?currentStores()[0]?.id:storeId;if(!name)return msg('Informe o nome do colaborador.',true);if(scope==='store'&&!sid)return msg('Selecione uma loja.',true);let payload={full_name:name,role:$('newRole').value,active:true,...(scope==='group'?{group_id:groupId,store_id:null}:{store_id:sid,group_id:null})};let {error}=await sb.from('employees').insert(payload);if(error)return msg(error.message,true);$('newName').value='';await load();msg(scope==='group'?'Colaborador vinculado a todas as lojas do grupo.':'Colaborador cadastrado na loja.')};
 $('people').onclick=async e=>{let b=e.target.closest('[data-empdel]');if(!b||!confirm('Desativar este colaborador?'))return;let {error}=await sb.from('employees').update({active:false}).eq('id',b.dataset.empdel);if(error)return msg(error.message,true);await load()};
-$('addOff').onclick=async()=>{let list=employees.filter(e=>employeeVisible(e));if(!list.length)return msg('Cadastre colaboradores antes de marcar folgas.',true);let d=prompt('Data da folga (AAAA-MM-DD):',`${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,'0')}-01`);if(!d)return;let id=prompt('Digite o número do colaborador da lista:\n'+list.map((e,i)=>`${i+1}. ${e.full_name} — ${e.group_id===groupId?'Auxiliar do grupo':(stores.find(s=>s.id===e.store_id)?.name||'')}`).join('\n'));let emp=list[Number(id)-1];if(!emp)return msg('Número inválido.',true);let sameWeek=weekOffs(emp.id,d);if(sameWeek.length){return msg(emp.full_name+' já possui folga nesta semana ('+sameWeek.map(x=>x.off_date.split('-').reverse().join('/')).join(', ')+'). Não é permitido marcar uma segunda folga na mesma semana.',true)};let {error}=await sb.from('days_off').insert({employee_id:emp.id,off_date:d});if(error)return msg(error.message,true);await loadOffs();render();msg('Folga registrada.')};
+$('addOff').onclick=async()=>{
+ let list=employees.filter(e=>employeeVisible(e));
+ if(!list.length)return msg('Cadastre colaboradores antes de marcar folgas.',true);
+ let d=prompt('Data da folga (AAAA-MM-DD):',`${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,'0')}-01`);
+ if(!d)return;
+ if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(d)||Number.isNaN(new Date(d+'T12:00:00').getTime()))return msg('Data inválida. Use AAAA-MM-DD.',true);
+ let id=prompt('Digite o número do colaborador da lista:\\n'+list.map((e,i)=>`${i+1}. ${e.full_name} — ${e.group_id===groupId?'Equipe do grupo':(stores.find(s=>s.id===e.store_id)?.name||'')}`).join('\\n'));
+ let emp=list[Number(id)-1];if(!emp)return msg('Número inválido.',true);
+ let sameWeek=weekOffs(emp.id,d);
+ if(sameWeek.length)return msg(emp.full_name+' já possui folga nesta semana ('+sameWeek.map(x=>x.off_date.split('-').reverse().join('/')).join(', ')+'). Não é permitido marcar uma segunda folga na mesma semana.',true);
+ const {error}=await sb.from('days_off').insert({employee_id:emp.id,off_date:d});
+ if(error)return msg(error.message,true);
+ scheduleWeekStart=new Date(d+'T12:00:00');scheduleWeekStart.setDate(scheduleWeekStart.getDate()-((scheduleWeekStart.getDay()+6)%7));
+ await loadOffs();render();if(activeNavView==='schedule')await renderSchedule();
+ msg('Folga registrada para '+emp.full_name+'. Escala recalculada para a semana correspondente.');
+};
 $('calendar').onclick=async e=>{
  let b=e.target.closest('[data-del]');
  if(b&&isAdmin){
