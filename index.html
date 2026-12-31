@@ -102,7 +102,15 @@ function shiftFor(emp,day,staff,store){
 
   const activeSellers=staff.filter(e=>e.role==='vendedor'&&!employeeOff(e,day)).sort((a,b)=>a.full_name.localeCompare(b.full_name));
   const idx=activeSellers.findIndex(e=>e.id===emp.id);
-  const sellerSlots=managerLunch==='11:00'?['12:00','13:00']:['11:00','12:00'];
+  const baseSellerSlots=managerLunch==='11:00'?['12:00','13:00']:['11:00','12:00'];
+  // Alterna a ordem dos intervalos a cada dia de trabalho (domingo não conta).
+  // Assim, cada vendedor troca de horário com o colega no próximo dia útil.
+  const dayOffset=Math.floor((new Date(dateKey(day)+'T12:00:00')-new Date('2027-01-04T12:00:00'))/86400000);
+  const weekOffset=Math.floor(dayOffset/7);
+  const weekdayIndex=(day.getDay()+6)%7;
+  const workdayIndex=weekOffset*6+weekdayIndex;
+  const flip=((workdayIndex%2)+2)%2===1;
+  const sellerSlots=flip?[...baseSellerSlots].reverse():baseSellerSlots;
   const lunch=sellerSlots[idx]||sellerSlots[0];
   const sellerMinutes=Number(lunch.slice(0,2))*60;
   const saturdayOff=scheduleOffs.some(x=>x.employee_id===emp.id&&x.off_date===saturday);
