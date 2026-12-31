@@ -190,7 +190,7 @@ function administrativeLunch(emp,day){
  }
  if(name==='joao'){
   const weekday=(day.getDay()+6)%7; // segunda=0 ... sexta=4
-  return weekday===0||weekday===2?'13:00':'11:00';
+  return weekday===0||weekday===1||weekday===2?'13:00':'11:00';
  }
  return '13:00';
 }
