@@ -87,27 +87,34 @@ function auxiliaryShift(a,day,staff,store){
   if(day.getDay()===0)return {off:true,html:'Descanso semanal'};
   if(employeeOff({id:a.auxiliary_id},day))return {off:true,html:'FOLGA'};
   if(day.getDay()===6)return {html:'08:00–14:00',sub:'6h de trabalho · sem intervalo',hours:6};
-  const covered=staff.find(e=>e.id===a.covered_employee_id);
-  if(covered){
-    const previous=scheduleOffs;
-    scheduleOffs=previous.filter(x=>!(x.employee_id===covered.id&&x.off_date===dateKey(day)));
-    const result=shiftFor(covered,day,staff,store);
-    scheduleOffs=previous;
-    return {...result,sub:(result.sub||'')+' · almoço igual ao colaborador coberto'};
-  }
   const saturday=dateKey(addDays(day,6-day.getDay()));
   const saturdayOff=scheduleOffs.some(x=>x.employee_id===a.auxiliary_id&&x.off_date===saturday);
-  const occupied=new Set();
-  for(const person of staff){
-    const sh=shiftFor(person,day,staff,store);
-    const m=(sh.sub||'').match(/almoço (\\d{2}:\\d{2})–/);
-    if(m)occupied.add(m[1]);
+  const duration=saturdayOff?96:60;
+  const covered=staff.find(e=>e.id===a.covered_employee_id);
+  let preferred=null;
+  if(covered){
+    const saved=scheduleOffs;
+    scheduleOffs=saved.filter(x=>!(x.employee_id===covered.id&&x.off_date===dateKey(day)));
+    const base=shiftFor(covered,day,staff,store);
+    scheduleOffs=saved;
+    const match=(base.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
+    if(match)preferred=Number(match[1])*60+Number(match[2]);
   }
-  const free=['11:00','12:00','13:00','14:00'].find(t=>!occupied.has(t))||'14:00';
-  const end=free==='14:00'?'15:00':String(Number(free.slice(0,2))+1).padStart(2,'0')+':00';
-  return saturdayOff
-    ? {html:'08:00–17:24',sub:'8h24 de trabalho · almoço '+free+'–'+end,hours:8.4}
-    : {html:'08:00–18:00',sub:'9h de trabalho · almoço '+free+'–'+end,hours:9};
+  const busy=[];
+  for(const person of staff){
+    if(employeeOff(person,day))continue;
+    const sh=shiftFor(person,day,staff,store);
+    const m=(sh.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
+    if(m)busy.push([Number(m[1])*60+Number(m[2]),Number(m[3])*60+Number(m[4])]);
+  }
+  const overlaps=t=>busy.some(([a,b])=>t<b&&t+duration>a);
+  const candidates=[preferred,660,720,780,840,876,900].filter((v,i,a)=>v!==null&&a.indexOf(v)===i);
+  const chosen=candidates.find(t=>t>=660&&t+duration<=960&&!overlaps(t));
+  if(chosen===undefined){
+    return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:'⚠ Conflito de almoço: ajustar cobertura manualmente',hours:saturdayOff?8.4:9,conflict:true};
+  }
+  const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:(saturdayOff?'8h24 de trabalho':'9h de trabalho')+' · almoço '+fmt(chosen)+'–'+fmt(chosen+duration)+(covered?' · cobertura de '+covered.full_name:' · reforço na loja'),hours:saturdayOff?8.4:9};
 }
 function weeklyHours(emp){let total=0;const sat=dateKey(addDays(scheduleWeekStart,5)),satOff=scheduleOffs.some(x=>x.employee_id===emp.id&&x.off_date===sat);for(let i=0;i<5;i++){const d=addDays(scheduleWeekStart,i);if(!employeeOff(emp,d))total+=satOff?8.4:9}if(!satOff&&!employeeOff(emp,addDays(scheduleWeekStart,5)))total+=6;return Math.round(total*10)/10}
 async function renderSchedule(){const end=addDays(scheduleWeekStart,6);$('weekTitle').textContent='Semana de '+fmtDate(scheduleWeekStart)+' a '+fmtDate(end);const [offResult,auxResult]=await Promise.all([sb.from('days_off').select('employee_id,off_date').gte('off_date',dateKey(scheduleWeekStart)).lte('off_date',dateKey(end)),sb.rpc('get_auxiliary_schedule',{p_group_id:groupId,p_store_id:storeId==='all'?null:storeId,p_week_start:dateKey(scheduleWeekStart)})]);if(offResult.error){$('scheduleContent').innerHTML='<p class="muted">'+esc(offResult.error.message)+'</p>';return}if(auxResult.error){$('scheduleContent').innerHTML='<p class="muted">Não foi possível validar a alocação dos auxiliares: '+esc(auxResult.error.message)+'</p>';return}scheduleOffs=offResult.data||[];const weekDays=Array.from({length:6},(_,i)=>addDays(scheduleWeekStart,i)),visible=currentStores(),auxRows=auxResult.data||[];let out='';for(const store of visible){const staff=employees.filter(e=>e.active&&e.store_id===store.id),storeAux=auxRows.filter(x=>x.store_id===store.id),auxRecord=auxiliaryFor(store),aux=storeAux.length?{id:storeAux[0].auxiliary_id,full_name:storeAux[0].auxiliary_name,role:'auxiliar',active:true,group_id:groupId,store_id:null}:auxRecord;out+='<h3 class="schedule-store">'+esc(store.name)+'</h3><div class="schedule-wrap"><table class="schedule-table"><thead><tr><th>Colaborador</th>'+weekDays.map(d=>'<th>'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]+' '+fmtDate(d)+'</th>').join('')+'</tr></thead><tbody>';const rows=staff.slice();if(aux)rows.push(aux);for(const emp of rows){const isAux=emp.role==='auxiliar';out+='<tr><td><b>'+esc(emp.full_name)+'</b><small class="muted" style="display:block">'+(emp.role==='gerente'?'Gerente':isAux?'Auxiliar':'Vendedor')+(isAux?' · alocação centralizada':' · '+weeklyHours(emp)+'h na semana'+(weeklyHours(emp)!==42?' · ⚠ Conferir carga':''))+'</small></td>';for(const d of weekDays){const key=dateKey(d);if(d.getDay()===0){out+='<td><span class="shift shift-off">Descanso semanal</span></td>';continue}if(isAux){if(employeeOff(emp,d)){out+='<td><span class="shift shift-off"><b>FOLGA</b><small>Folga do auxiliar</small></span></td>';continue}const a=storeAux.find(x=>x.work_date===key);if(!a||!a.available){const other=auxRows.find(x=>x.auxiliary_id===emp.id&&x.work_date===key&&x.available);out+='<td><span class="shift"><b>'+(other?'Em cobertura na '+esc(stores.find(s=>s.id===other.store_id)?.name||'outra loja'):'Sem alocação')+'</b><small>'+(other?'Auxiliar alocado em outra loja':'Não há cobertura atribuída neste dia')+'</small></span></td>';continue}const sh=auxiliaryShift(a,d,staff,store);out+='<td><span class="shift shift-aux"><b>'+sh.html+'</b><small>'+esc(sh.sub||'')+'</small><small>'+(a.covered_employee_name?'Cobertura de '+esc(a.covered_employee_name):'Reforço na loja')+'</small></span></td>';continue}if(employeeOff(emp,d)){out+='<td><span class="shift shift-off">FOLGA</span></td>';continue}const sh=shiftFor(emp,d,staff,store);out+='<td><span class="shift '+(sh.off?'shift-off':'')+'">'+sh.html+'<small>'+esc(sh.sub||'')+'</small></span></td>'}out+='</tr>'}const manager=staff.find(e=>e.role==='gerente'),leader=leaderFor(store,staff);if(manager&&leader&&weekDays.some(d=>d.getDay()!==0&&employeeOff(manager,d)))out+='<tr><td colspan="7"><span class="shift shift-aux">Abertura e fechamento sob responsabilidade de '+esc(leader.full_name)+' na folga da gerência.</span></td></tr>';for(const d of weekDays){if(d.getDay()===0)continue;const key=dateKey(d),absent=staff.filter(e=>employeeOff(e,d));if(store.name.toLowerCase().includes('08')&&absent.length){out+='<tr><td colspan="7"><span class="shift shift-alert">1 colaborador pendente – contratação ('+fmtDate(d)+'). Não há cobertura por auxiliar nesta loja.</span></td></tr>';continue}if(absent.length>1)out+='<tr><td colspan="7"><span class="shift shift-alert">Mais de uma ausência em '+fmtDate(d)+': '+absent.map(e=>esc(e.full_name)).join(', ')+'. Cobertura insuficiente; verificar substituição.</span></td></tr>';else if(absent.length===1&&!storeAux.some(x=>x.work_date===key&&x.available&&x.covered_employee_id===absent[0].id))out+='<tr><td colspan="7"><span class="shift shift-alert">Sem auxiliar disponível para cobrir '+esc(absent[0].full_name)+' em '+fmtDate(d)+'.</span></td></tr>'}out+='</tbody></table></div>'}$('scheduleContent').innerHTML=out||'<p class="muted">Nenhuma loja encontrada para esta seleção.</p>'}
