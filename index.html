@@ -2,313 +2,69 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GVC Diniz | Portal de Gestão</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.110.1';this.onerror=()=>{document.getElementById('authMsg').textContent='Não foi possível carregar o serviço de acesso. Verifique a conexão e atualize a página.'}"></script>
+<title>GVC Diniz | Prévia de layout</title>
 <style>
-:root{--navy:#231f20;--blue:#ff0100;--bg:#f7f5f5;--ink:#292526;--muted:#766d6d;--line:#eadede;--white:#fff;--red:#a10f13;--green:#16734b;--brand-red:#ff0100;--brand-deep:#a10f13;--brand-rose:#d04d52}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:var(--navy);color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:19px;margin:0}header small{opacity:.8}.wrap{max-width:1180px;margin:22px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #102a430a}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}button,input,select{font:inherit;border-radius:9px;border:1px solid var(--line);padding:10px 12px;background:white;color:var(--ink)}button{cursor:pointer;background:var(--blue);color:white;border:0;font-weight:600}button.secondary{background:#eaf1f6;color:var(--navy)}button.danger{background:#fff0ef;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#e5edf3;color:var(--navy)}.tab.active{background:var(--navy);color:white}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}.weekday{text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:6px}.day{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:110px;padding:7px;overflow:hidden}.day.out{opacity:.35}.day.today{border:2px solid var(--blue)}.daynum{font-weight:700;font-size:13px}.off{display:block;text-align:left;width:100%;margin-top:5px;padding:4px 6px;border-radius:6px;background:#e8f4ef;color:#075e43;font-size:11px;white-space:normal;font-weight:500}.empty{font-size:11px;color:#9aa8b6;margin-top:7px}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#f5f8fa;border-radius:10px;padding:10px 14px;min-width:120px}.stat b{display:block;font-size:20px}.list{display:grid;gap:8px}.person{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}.hint{font-size:12px;color:var(--muted)}#notice{margin:10px 0;padding:10px;border-radius:8px;background:#eef6fb}.error{background:#fff0ef!important;color:var(--red)}@media(max-width:650px){.day{min-height:85px;padding:5px}.off{font-size:10px;padding:3px}.weekday{font-size:10px}.wrap{margin:12px auto;padding:0 9px}.panel{padding:13px}}
-
-/* Identidade visual GVC · Óticas Diniz */
-header{background:linear-gradient(115deg,#a10f13 0%,#ff0100 58%,#d04d52 100%);padding:18px 22px;box-shadow:0 5px 18px #a10f132b;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff24;border-radius:50%;right:-100px;top:-190px;pointer-events:none}
-.brand-lockup{display:flex;align-items:center;min-width:0;position:relative;z-index:1}.official-logo{display:block;width:min(390px,48vw);max-height:128px;object-fit:contain;object-position:left center}.official-logo-wrap{display:flex;align-items:center;min-height:90px}
-.brand-symbol{width:58px;height:58px;border:2px solid #fff;border-radius:17px;display:grid;place-items:center;flex:none;background:#ffffff16}
-.brand-symbol svg{width:43px;height:43px}
-.brand-copy{min-width:0}.brand-copy strong{display:block;font-size:25px;line-height:1;letter-spacing:2px;font-weight:900}.brand-copy span{display:block;font-size:11px;letter-spacing:2.3px;margin-top:5px;font-weight:700;opacity:.9}.brand-copy small{display:block;margin-top:7px;font-size:12px;opacity:.88;letter-spacing:.2px}
-.brand-cities{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.brand-cities span{font-size:10px;letter-spacing:.8px;font-weight:800;padding:4px 8px;border:1px solid #ffffff55;border-radius:20px;background:#ffffff13}
-header #userLabel{color:#fff!important}header .secondary{background:#fff;color:var(--brand-deep)}
-.panel{border-radius:17px;border-color:#eadede;box-shadow:0 5px 20px #a10f130b}
-h2{color:var(--brand-deep)}button{background:var(--brand-red);box-shadow:0 2px 6px #a10f1320}button:hover{filter:brightness(.94)}button.secondary{background:#f9e9e9;color:var(--brand-deep);box-shadow:none}.tab{background:#f9e9e9;color:var(--brand-deep)}.tab.active{background:var(--brand-red);color:#fff}
-.stat{background:#fff4f4;border:1px solid #f4e0e0}.stat b{color:var(--brand-deep)}.day.today{border-color:var(--brand-red)}.off{background:#ffe9e9;color:#8b1116;border-left:3px solid var(--brand-red)}.weekday{color:var(--brand-deep)}#notice{background:#fff0f0;border:1px solid #f2d1d1}
-#auth{border-top:5px solid var(--brand-red)}#auth h2{margin-top:0}.person{border-color:#f0dddd;align-items:flex-start}.person-main{min-width:0;flex:1}.off-summary{display:block;margin-top:5px;font-size:12px;color:#5d5555}.week-alert{display:inline-block;margin:4px 4px 0 0;padding:3px 7px;border-radius:6px;background:#fff0d9;color:#8a4b00;font-size:11px;font-weight:700}.week-ok{color:#16734b}.person-actions{flex:none}.schedule-table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px;font-size:13px}.schedule-table th,.schedule-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.schedule-table th{background:#fff4f4;color:var(--brand-deep)}.schedule-table td:first-child{min-width:145px}.schedule-wrap{overflow:auto}.schedule-store{margin:18px 0 8px;color:var(--brand-deep)}.shift{display:block;margin:2px 0;padding:5px 6px;border-radius:6px;background:#f7f5f5;line-height:1.35}.shift small{display:block;color:var(--muted)}.shift-off{background:#ffe9e9;color:#8b1116;font-weight:700}.shift-aux{background:#eaf5ef;color:#176345}.shift-alert{background:#fff0d9;color:#8a4b00}.schedule-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}.schedule-legend span{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block}.schedule-note{font-size:12px;color:var(--muted);margin-top:10px}#app{display:block;min-width:0}
-#app>.panel{width:100%;min-width:0}
-#sideNav{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:15px;width:100%;min-width:0}
-#sideNav .nav-heading{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-#sideNav .nav-select-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
-#sideNav .nav-select-row label{width:62px;flex:0 0 62px;font-size:13px;font-weight:700;color:var(--muted)}
-#sideNav .nav-select-row select{flex:1;min-width:0;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
-#sideNav .nav-view-row{display:flex;gap:9px;flex-wrap:wrap;width:100%}
-#sideNav .nav-topic{flex:1;min-width:145px;min-height:42px;padding:9px 13px;background:#f6eeee;color:var(--brand-deep);border:1px solid #eadede;border-radius:10px;box-shadow:none;font-weight:750}
-#sideNav .nav-topic.active{background:var(--brand-red);color:#fff;border-color:var(--brand-red)}
-#sideNav .nav-current{font-size:12px;color:var(--muted);padding-top:2px}
-#app>#notice{width:100%}
-#groupTabs,#storeFilter{display:none!important}
-#calendarPanel,#schedulePanel,#manage{width:100%;min-width:0}
-.calendar{width:100%;min-width:0}
-@media(max-width:760px){#sideNav{position:static}#sideNav .nav-select-row{align-items:stretch}#sideNav .nav-view-row{display:grid;grid-template-columns:1fr 1fr}#sideNav .nav-topic{min-width:0;font-size:13px;padding:9px 7px}#calendarPanel .calendar{gap:3px}#calendarPanel .day{min-width:0;overflow-wrap:anywhere}}
-
-
-@media(max-width:650px){header{padding:14px}.official-logo{width:min(270px,58vw);max-height:94px}}
-</style></head>
+:root{--red:#a10f13;--red2:#c51b22;--ink:#292526;--muted:#777276;--bg:#f6f5f5;--line:#e9e6e6;--white:#fff;--green:#18845b;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 25px}.mark{height:38px;width:38px;border-radius:11px;background:var(--red);color:white;display:grid;place-items:center;font-weight:850;font-size:17px}.brand b{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}.navlabel{font-size:10px;letter-spacing:1.1px;color:#9b9699;font-weight:800;padding:17px 12px 8px}.nav button{border:0;background:transparent;color:#625e61;width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;text-align:left;margin:2px 0}.nav button.active{background:#f9e9e9;color:var(--red);font-weight:750}.ico{width:19px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;padding:14px 10px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.main{min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:15px}.pill{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 11px;color:#514c50}.avatar{height:34px;width:34px;border-radius:50%;background:#f1dada;color:var(--red);display:grid;place-items:center;font-weight:800}.content{max-width:1440px;margin:auto;padding:30px 34px 44px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:23px}.heading h1{font-size:25px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}.heading p{margin:0;color:var(--muted)}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;color:#514c50;font-weight:650}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.notice{border:1px solid #f0d9b3;background:#fffaf1;color:#76521a;border-radius:9px;padding:10px 13px;margin-bottom:18px;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.kpi,.panel{background:#fff;border:1px solid var(--line);border-radius:12px}.kpi{padding:17px 18px}.kpihead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.kpiicon{height:30px;width:30px;border-radius:8px;background:#f8eeee;color:var(--red);display:grid;place-items:center}.value{font-size:27px;font-weight:780;letter-spacing:-.8px;margin:10px 0 2px}.sub{font-size:11px;color:var(--muted)}.dashboard{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{padding:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panelhead h2{font-size:15px;margin:0}.link{border:0;background:transparent;color:var(--red);font-size:12px;font-weight:700}.calendarhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.calendarhead strong{font-size:13px}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calgrid span{text-align:center;font-size:10px;color:#969095;padding:5px 0}.day{height:43px;border:1px solid #f0eeee;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative}.day.off{background:#fbeded;color:var(--red);font-weight:750;border-color:#f4dede}.day.today{border:1.5px solid var(--red);font-weight:800}.day.muted{color:#c4bfc2;background:#fafafa}.legend{display:flex;gap:15px;margin-top:13px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--red)}.dot.gray{background:#c8c3c6}.schedule{width:100%;border-collapse:collapse;font-size:12px}.schedule th{text-align:left;color:#8a8589;font-size:10px;font-weight:700;padding:9px 7px;border-bottom:1px solid var(--line)}.schedule td{padding:11px 7px;border-bottom:1px solid #f1eeee}.person{display:flex;align-items:center;gap:8px;font-weight:650}.initial{height:27px;width:27px;border-radius:50%;display:grid;place-items:center;background:#f4e8e8;color:var(--red);font-size:10px;font-weight:800}.role{font-size:10px;color:var(--muted);font-weight:400}.status{font-size:10px;font-weight:750;color:var(--green);background:#eaf6f0;border-radius:20px;padding:4px 8px}.status.off{color:var(--red);background:#faeaea}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick button{border:1px solid var(--line);border-radius:9px;background:#fff;padding:12px;text-align:left;color:var(--ink);font-weight:650}.quick small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.alertrow{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f1eeee}.alertrow:last-child{border:0}.alertico{height:27px;width:27px;flex:0 0 auto;border-radius:8px;background:#fff4e3;color:var(--amber);display:grid;place-items:center}.alertrow b{font-size:12px}.alertrow small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.mobilemenu{display:none}
+@media(max-width:1000px){.app{grid-template-columns:210px 1fr}.content{padding:24px 20px}.top{padding:0 20px}.kpis{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}}
+@media(max-width:680px){.app{display:block}.side{display:none}.top{height:60px;padding:0 15px}.mobilemenu{display:inline-flex}.topright .pill{display:none}.content{padding:22px 14px}.heading{display:block}.heading h1{font-size:22px}.actions{margin-top:14px}.kpis{gap:9px}.kpi{padding:13px}.value{font-size:23px}.kpihead{font-size:10px}.dashboard,.bottom{display:block}.panel{margin-bottom:12px;padding:14px}.schedule{font-size:11px}.schedule th,.schedule td{padding:9px 4px}.role{display:none}}
+</style>
+</head>
 <body>
-
-<header><div class="brand-lockup official-logo-wrap"><div><img class="official-logo" src="./assets/gvc-logo.webp?v=3" alt="Grupo GVC Diniz"><div style="font-size:12px;font-weight:700;letter-spacing:1.2px;margin-top:3px">PORTAL DE GESTÃO</div></div></div><div class="row"><span id="userLabel" class="hint"></span><button id="provisionUsers" class="secondary hidden">Criar acessos das lojas</button><button id="logout" class="secondary hidden">Sair</button></div></header>
-<main class="wrap">
-<section id="auth" class="panel"><h2>Acesso ao sistema GVC</h2><p class="muted">Entre com seu e-mail e senha. Usuários autenticados podem consultar; somente o administrador autorizado pode alterar os dados.</p><div class="formgrid"><input id="email" type="email" placeholder="E-mail" autocomplete="username"><input id="password" type="password" placeholder="Senha" autocomplete="current-password"></div><div class="row" style="margin-top:12px"><button id="login">Entrar</button></div><div id="authMsg" class="hint"></div></section>
-<section id="app" class="hidden">
-<div id="notice" class="hidden"></div>
-<div class="panel"><div class="stats"><div class="stat"><span class="muted">Colaboradores ativos</span><b id="employeeCount">0</b></div><div class="stat"><span class="muted">Folgas no mês</span><b id="offCount">0</b></div><div class="stat"><span class="muted">Perfil</span><b id="profile">Consulta</b></div></div>
-<aside id="sideNav" aria-label="Navegação principal"></aside><div class="tabs hidden" id="groupTabs"></div><div class="row"><label class="hint hidden" for="storeFilter">Loja</label><select id="storeFilter" class="hidden"></select><span class="grow"></span><button id="manageBtn" class="secondary hidden">Gerenciar equipe</button></div></div>
-<div class="panel" id="calendarPanel"><div class="calendar-head"><div class="row"><button id="prev" class="secondary">‹</button><h2 id="monthTitle" style="margin:0"></h2><button id="next" class="secondary">›</button></div><button id="addOff" class="hidden">+ Marcar folga</button><button id="printCalendar" class="secondary">Imprimir calendário</button></div><div class="calendar" id="calendar"></div></div>
-<div class="panel hidden" id="schedulePanel"><div class="calendar-head"><div class="row"><button id="weekPrev" class="secondary">‹</button><h2 id="weekTitle" style="margin:0">Escala semanal</h2><button id="weekNext" class="secondary">›</button></div><button id="refreshSchedule" class="secondary">Atualizar escala</button><button id="printSchedule" class="secondary">Imprimir escala do mês</button></div><div id="scheduleContent"></div><div class="schedule-legend"><span><i class="dot" style="background:#ffe9e9"></i>Folga</span><span><i class="dot" style="background:#eaf5ef"></i>Cobertura de auxiliar</span><span><i class="dot" style="background:#fff0d9"></i>Pendência de cobertura</span></div><p class="schedule-note">Escala calculada com base nas folgas cadastradas. Domingo é descanso semanal. Sábado: 08h às 14h.</p></div><div id="manage" class="panel hidden"><h2>Gerenciar equipe</h2><div class="formgrid"><input id="newName" placeholder="Nome do colaborador"><select id="newRole"><option value="vendedor">Vendedor</option><option value="gerente">Gerente</option><option value="outro">Outro</option><option value="auxiliar">Auxiliar</option></select><select id="newScope"><option value="store">Somente loja selecionada</option><option value="group">Todas as lojas do grupo</option></select><button id="addEmployee">Adicionar colaborador</button></div><div id="people" class="list" style="margin-top:12px"></div></div>
-</section></main>
-<script>
-const SUPABASE_URL='https://ufanfmrwhuvdbcdffdtp.supabase.co';
-const SUPABASE_KEY='sb_publishable_16gXv6AYa7GBbRsaZUzdEA_IY1nPXSo';
-const sb=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-let user=null,isAdmin=false,viewerStoreId=null,groups=[],stores=[],employees=[],daysOff=[],groupId=null,storeId='all',month=new Date(2027,0,1),scheduleWeekStart=new Date(2027,0,4),scheduleOffs=[];let administrativeGroupId=null;
-const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function msg(t,err=false){$('notice').textContent=t;$('notice').classList.remove('hidden');$('notice').classList.toggle('error',err)}
-async function check(){if(!sb){$('authMsg').textContent='O componente de autenticação não carregou. Atualize a página ou tente outra rede.';return}try{const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(session)await start(session.user)}catch(e){$('authMsg').textContent='Não foi possível verificar a sessão: '+(e?.message||'erro de conexão')}}
-const VIEWER_STORES={
- 'loja01@gvcbahia.com.br':'056cbfc4-5073-454d-90b6-c35287d1740a',
- 'loja02@gvcbahia.com.br':'b1afc35d-8fae-430c-ad1a-81c665c4e60b',
- 'loja07@gvcbahia.com.br':'e6196b18-a182-4e24-ae00-fb3a07d9207d',
- 'loja05@gvcbahia.com.br':'4fd4aa17-e4d7-4a1d-8d60-838a1b16e20e',
- 'lojanovaitb@gvcbahia.com.br':'d6b83bed-4d75-4df9-801a-84c4fb40f4b6',
- 'loja06@gvcbahia.com.br':'5c43980f-9088-40ea-9476-eb1787abbbe8',
- 'loja08@gvcbahia.com.br':'4e5407d0-6d9c-4718-9621-a09fd73a9e23'
-};
-async function start(u){user=u;isAdmin=(u.email||'').toLowerCase()==='alexlima18@outlook.com';viewerStoreId=isAdmin?null:(VIEWER_STORES[(u.email||'').toLowerCase()]||null);if(!isAdmin&&!viewerStoreId){await sb.auth.signOut();$('authMsg').textContent='Este usuário não possui acesso autorizado. Solicite liberação ao administrador.';return}storeId=viewerStoreId||'all';$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userLabel').textContent=u.email;$('profile').textContent=isAdmin?'Administrador':'Somente visualização';$('provisionUsers').classList.toggle('hidden',!isAdmin);$('manageBtn').classList.toggle('hidden',!isAdmin);$('manage').classList.toggle('hidden',!isAdmin);$('addOff').classList.toggle('hidden',!isAdmin);$('storeFilter').disabled=!isAdmin;await load()}
-async function load(){let r=await sb.from('store_groups').select('*').order('sort_order');if(r.error)return msg(r.error.message,true);groups=r.data||[];administrativeGroupId=groups.find(g=>g.name.toLowerCase()==='administrativo')?.id||null;if(!groupId||!groups.some(g=>g.id===groupId))groupId=groups.find(g=>g.id!==administrativeGroupId)?.id||groups[0]?.id; r=await sb.from('stores').select('*').eq('active',true).order('sort_order');if(r.error)return msg(r.error.message,true);stores=r.data||[];r=await sb.from('employees').select('*').eq('active',true).order('full_name');if(r.error)return msg(r.error.message,true);employees=r.data||[];await loadOffs();render()}
-function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function weekKey(value){const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return dateKey(d)}
-function weekOffs(employeeId,date){const wk=weekKey(date);return daysOff.filter(x=>x.employee_id===employeeId&&weekKey(x.off_date)===wk)}
-async function loadOffs(){const first=new Date(month.getFullYear(),month.getMonth(),1),last=new Date(month.getFullYear(),month.getMonth()+1,0);first.setDate(first.getDate()-((first.getDay()+6)%7));last.setDate(last.getDate()+(7-last.getDay())%7);let r=await sb.from('days_off').select('*,employees(id,full_name,store_id,group_id,role)').gte('off_date',dateKey(first)).lte('off_date',dateKey(last)).order('off_date');if(r.error)return msg(r.error.message,true);daysOff=r.data||[]}
-function isAdministrativeGroup(){return !!administrativeGroupId&&groupId===administrativeGroupId}function currentStores(){return stores.filter(s=>s.group_id===groupId&&(isAdmin?(storeId==='all'||s.id===storeId):s.id===viewerStoreId))}function employeeVisible(emp){return isAdministrativeGroup()?emp.group_id===administrativeGroupId:(isAdmin?(emp.store_id===null?emp.group_id===groupId:currentStores().some(s=>s.id===emp.store_id)):emp.store_id===viewerStoreId)}
-
-function fmtDate(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
-function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
-function employeeOff(emp,date){return scheduleOffs.some(x=>x.employee_id===emp.id&&x.off_date===dateKey(date))}
-function staffForStore(store){const direct=employees.filter(e=>e.active&&e.store_id===store.id);if(direct.length)return direct;return employees.filter(e=>e.active&&e.store_id===null&&e.group_id===store.group_id&&['gerente','vendedor'].includes(e.role))}
-function leaderFor(store,staff){const n=store.name.toLowerCase();const wanted=n.includes('01')?'mayane':n.includes('02')?'mary':n.includes('07')?'sthefany':n.includes('nova itabuna')?'mydi':n.includes('06')?'isabela':n.includes('nova feira')?'gian':n.includes('08')?'any':'';return wanted==='any'?staff.find(e=>e.role==='vendedor'):staff.find(e=>e.full_name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(wanted))}
-function auxiliaryFor(store){const group=(groups.find(g=>g.id===groupId)?.name||'').toLowerCase(),n=store.name.toLowerCase();let wanted='';if(group.includes('itabuna'))wanted=(n.includes('01')||n.includes('07'))?'auxiliar 1':(n.includes('02')||n.includes('nova itabuna'))?'auxiliar 2':'';if(group.includes('feira'))wanted='livia';return employees.find(e=>e.group_id===groupId&&e.role==='auxiliar'&&e.full_name.toLowerCase()===wanted)||null}
-function lunchRotation(store,day){const n=store.name.toLowerCase(),week=Math.floor((new Date(weekKey(dateKey(day))+'T12:00:00')-new Date('2027-01-04T12:00:00'))/(7*86400000));const flip=((week%2)+2)%2===1;if(n.includes('01'))return flip?'13:00':'11:00';if(n.includes('07'))return flip?'11:00':'13:00';if(n.includes('02'))return flip?'13:00':'11:00';if(n.includes('nova itabuna'))return flip?'11:00':'13:00';if(n.includes('06'))return flip?'13:00':'11:00';if(n.includes('nova feira'))return flip?'11:00':'13:00';return '11:00'}
-function shiftFor(emp,day,staff,store){
-  if(day.getDay()===0)return {off:true,html:'Descanso semanal'};
-  if(employeeOff(emp,day))return {off:true,html:'FOLGA'};
-  if(day.getDay()===6)return {html:'08:00–14:00',sub:'6h de trabalho · sem intervalo',hours:6};
-
-  const saturday=dateKey(addDays(day,6-day.getDay()));
-  const manager=staff.find(e=>e.role==='gerente');
-  const managerSaturdayOff=!!manager&&scheduleOffs.some(x=>x.employee_id===manager.id&&x.off_date===saturday);
-  const managerLunch=managerSaturdayOff?'13:00':(manager?lunchRotation(store,day):'12:00');
-  const managerMinutes=Number(managerLunch.slice(0,2))*60+Number(managerLunch.slice(3,5));
-  const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-
-  if(emp.role==='gerente'){
-    const duration=managerSaturdayOff?96:60;
-    return {html:'08:00–18:00',sub:(managerSaturdayOff?'8h24 de trabalho':'9h de trabalho')+' · almoço '+managerLunch+'–'+fmt(managerMinutes+duration)+(managerSaturdayOff?' (último a sair)':''),hours:managerSaturdayOff?8.4:9};
-  }
-
-  const activeSellers=staff.filter(e=>e.role==='vendedor'&&!employeeOff(e,day)).sort((a,b)=>a.full_name.localeCompare(b.full_name));
-  const idx=activeSellers.findIndex(e=>e.id===emp.id);
-  const sellerSlots=managerLunch==='11:00'?['12:00','13:00']:['11:00','12:00'];
-  const lunch=sellerSlots[idx]||sellerSlots[0];
-  const sellerMinutes=Number(lunch.slice(0,2))*60;
-  const saturdayOff=scheduleOffs.some(x=>x.employee_id===emp.id&&x.off_date===saturday);
-  return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:(saturdayOff?'8h24 de trabalho':'9h de trabalho')+' · almoço '+lunch+'–'+fmt(sellerMinutes+60),hours:saturdayOff?8.4:9};
-}
-function auxiliaryShift(a,day,staff,store){
-  if(day.getDay()===0)return {off:true,html:'Descanso semanal'};
-  if(employeeOff({id:a.auxiliary_id},day))return {off:true,html:'FOLGA'};
-  if(day.getDay()===6)return {html:'08:00–14:00',sub:'6h de trabalho · sem intervalo',hours:6};
-
-  const saturday=dateKey(addDays(day,6-day.getDay()));
-  const saturdayOff=scheduleOffs.some(x=>x.employee_id===a.auxiliary_id&&x.off_date===saturday);
-  const duration=saturdayOff?96:60;
-  const covered=staff.find(e=>e.id===a.covered_employee_id);
-  let preferred=null;
-
-  if(covered){
-    const isCoveredOff=employeeOff(covered,day);
-    if(isCoveredOff){
-      const saved=scheduleOffs;
-      scheduleOffs=saved.filter(x=>!(x.employee_id===covered.id&&x.off_date===dateKey(day)));
-      const base=shiftFor(covered,day,staff,store);
-      scheduleOffs=saved;
-      const match=(base.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
-      if(match)preferred=Number(match[1])*60+Number(match[2]);
-    }else{
-      const base=shiftFor(covered,day,staff,store);
-      const match=(base.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
-      if(match)preferred=Number(match[1])*60+Number(match[2]);
-    }
-  }
-
-  // Todos os intervalos dos colaboradores que efetivamente trabalham na loja
-  // são bloqueios. O auxiliar nunca recebe um horário que coincida com outro almoço.
-  const busy=[];
-  for(const person of staff){
-    if(employeeOff(person,day))continue;
-    const sh=shiftFor(person,day,staff,store);
-    const m=(sh.sub||'').match(/almoço (\d{2}):(\d{2})–(\d{2}):(\d{2})/);
-    if(m)busy.push([Number(m[1])*60+Number(m[2]),Number(m[3])*60+Number(m[4]),person.full_name]);
-  }
-  const overlaps=t=>busy.some(([from,to])=>t<to&&t+duration>from);
-
-  // Primeiro tenta o horário de quem está sendo coberto. Se houver conflito,
-  // procura o próximo horário livre em blocos de 15 minutos; só depois
-  // considera horários anteriores, sem sobreposição.
-  // Os únicos horários permitidos para início do almoço são 11h, 12h e 13h.
-  // O auxiliar ocupa preferencialmente o horário da pessoa coberta; em conflito,
-  // tenta o próximo dos três horários, sem criar horários intermediários.
-  const allowedStarts=[660,720,780];
-  const preferredAllowed=allowedStarts.includes(preferred)?preferred:null;
-  const candidates=preferredAllowed===null
-    ? allowedStarts
-    : [preferredAllowed,...allowedStarts.filter(t=>t>preferredAllowed),...allowedStarts.filter(t=>t<preferredAllowed)];
-  const chosen=candidates.find(t=>t+duration<=960&&!overlaps(t));
-
-  if(chosen===undefined){
-    const conflicts=busy.filter(([from,to])=>from<960&&to>660).map(x=>x[2]);
-    return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:'⚠ Sem intervalo livre sem sobreposição. Verificar cobertura: '+conflicts.join(', '),hours:saturdayOff?8.4:9,conflict:true};
-  }
-  const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-  return {html:saturdayOff?'08:00–17:24':'08:00–18:00',sub:(saturdayOff?'8h24 de trabalho':'9h de trabalho')+' · almoço '+fmt(chosen)+'–'+fmt(chosen+duration)+(covered?' · cobertura de '+covered.full_name:' · reforço na loja'),hours:saturdayOff?8.4:9};
-}
-function weeklyHours(emp){let total=0;const sat=dateKey(addDays(scheduleWeekStart,5)),satOff=scheduleOffs.some(x=>x.employee_id===emp.id&&x.off_date===sat);for(let i=0;i<5;i++){const d=addDays(scheduleWeekStart,i);if(!employeeOff(emp,d))total+=satOff?8.4:9}if(!satOff&&!employeeOff(emp,addDays(scheduleWeekStart,5)))total+=6;return Math.round(total*10)/10}
-function administrativeHours(emp){
- const sat=addDays(scheduleWeekStart,5),satOff=employeeOff(emp,sat),weekdayOffs=[0,1,2,3,4].filter(i=>employeeOff(emp,addDays(scheduleWeekStart,i))).length;
- if(satOff)return (5-weekdayOffs)*8.4;
- return (5-weekdayOffs)*9+(employeeOff(emp,sat)?0:6);
-}
-function administrativeLunch(emp,day){
- const name=String(emp.full_name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- if(name==='marcos')return '12:00';
- if(name==='daiane')return '13:00';
- if(name==='joao'||name==='leandro'){
-  const weekday=(day.getDay()+6)%7;
-  const joaoAtEleven=weekday%2===0;
-  return name==='joao'?(joaoAtEleven?'11:00':'13:00'):(joaoAtEleven?'13:00':'11:00');
- }
- return '13:00';
-}
-function administrativeShift(emp,day){
- if(day.getDay()===0)return {off:true,label:'FOLGA'};
- if(employeeOff(emp,day))return {off:true,label:'FOLGA'};
- if(day.getDay()===6)return {label:'08:00–14:00',sub:'6 horas · sem intervalo'};
- const satOff=employeeOff(emp,addDays(day,6-day.getDay()));
- const name=String(emp.full_name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- const daiane=name==='daiane'||name==='dayane';
- const lunch=administrativeLunch(emp,day);
- const [h,m]=lunch.split(':').map(Number);
- const lunchMinutes=satOff&&!daiane?96:60;
- const endMinutes=h*60+m+lunchMinutes;
- const end=String(Math.floor(endMinutes/60)).padStart(2,'0')+':'+String(endMinutes%60).padStart(2,'0');
- if(satOff&&daiane)return {label:'08:00–17:24',sub:'8h24 de trabalho · almoço '+lunch+'–'+end};
- if(satOff)return {label:'08:00–18:00',sub:'8h24 de trabalho · almoço '+lunch+'–'+end+' (1h36)'};
- return {label:'08:00–18:00',sub:'9 horas de trabalho · almoço '+lunch+'–'+end};
-}
-async function renderAdministrativeSchedule(){
- const end=addDays(scheduleWeekStart,6);$('weekTitle').textContent='Semana de '+fmtDate(scheduleWeekStart)+' a '+fmtDate(end);
- const r=await sb.from('days_off').select('employee_id,off_date').gte('off_date',dateKey(scheduleWeekStart)).lte('off_date',dateKey(end));
- if(r.error){$('scheduleContent').innerHTML='<p class="muted">'+esc(r.error.message)+'</p>';return}
- scheduleOffs=r.data||[];
- const team=employees.filter(e=>e.active&&e.group_id===administrativeGroupId).sort((a,b)=>a.full_name.localeCompare(b.full_name));
- const days=Array.from({length:6},(_,i)=>addDays(scheduleWeekStart,i));
- let out='<h3 class="schedule-store">Equipe administrativa</h3><div class="schedule-wrap"><table class="schedule-table"><thead><tr><th>Colaborador / setor</th>'+days.map(d=>'<th>'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]+' '+fmtDate(d)+'</th>').join('')+'</tr></thead><tbody>';
- for(const emp of team){
-  const hours=administrativeHours(emp);
-  out+='<tr><td><b>'+esc(emp.full_name)+'</b><small class="muted" style="display:block">'+esc(emp.department||'Administrativo')+' · '+hours+'h calculadas na semana'+(hours!==42?' · ⚠ Conferir carga':'')+'</small></td>';
-  for(const d of days){const sh=administrativeShift(emp,d);out+='<td><span class="shift '+(sh.off?'shift-off':'')+'">'+(sh.off?sh.label:sh.label+'<small>'+esc(sh.sub)+'</small>')+'</span></td>'}
-  out+='</tr>';
- }
- out+='</tbody></table></div><p class="schedule-note">A jornada é recalculada automaticamente conforme as folgas lançadas no calendário. Sábado de folga: expediente das 08h às 18h, com 1h36 de intervalo para compensar a jornada de 8h24 (Daiane pode sair às 17h24, com 1h de intervalo). Folga em dia útil com sábado trabalhado: 9h por dia útil trabalhado e 6h no sábado. Meta semanal: 42 horas.</p>';
- $('scheduleContent').innerHTML=team.length?out:'<p class="muted">Nenhum colaborador administrativo cadastrado.</p>';
-}
-async function printAdministrativeSchedule(){
- const pop=window.open('','_blank');if(!pop){msg('Permita a abertura de janelas para gerar a impressão.',true);return}
- const end=addDays(scheduleWeekStart,6),r=await sb.from('days_off').select('employee_id,off_date').gte('off_date',dateKey(scheduleWeekStart)).lte('off_date',dateKey(end));
- if(r.error){pop.close();msg('Não foi possível carregar as folgas: '+r.error.message,true);return}
- scheduleOffs=r.data||[];const team=employees.filter(e=>e.active&&e.group_id===administrativeGroupId).sort((a,b)=>a.full_name.localeCompare(b.full_name)),days=Array.from({length:6},(_,i)=>addDays(scheduleWeekStart,i));
- let rows='';for(const emp of team){const hours=administrativeHours(emp);rows+='<tr><td class="person">'+esc(emp.full_name)+'<span class="small">'+esc(emp.department||'Administrativo')+' · '+hours+'h'+(hours!==42?' · CONFERIR CARGA':'')+'</span></td>';for(const d of days){const sh=administrativeShift(emp,d);rows+='<td class="'+(sh.off?'off':'')+'">'+(sh.off?sh.label:esc(sh.label)+'<span class="small">'+esc(sh.sub)+'</span>')+'</td>'}rows+='</tr>'}
- const title='Escala administrativa — '+fmtDate(scheduleWeekStart)+' a '+fmtDate(end);
- pop.document.open();pop.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4 landscape;margin:10mm}body{font:9px/1.35 Arial,sans-serif;color:#222}.brand{border-bottom:3px solid #a10f13;padding-bottom:8px;margin-bottom:12px}.brand strong{font-size:17px;color:#a10f13}.brand div{font-size:10px;color:#555;margin-top:3px}h2{font-size:14px;color:#a10f13}.meta{font-size:9px;color:#555;margin-bottom:9px}.print-table{width:100%;border-collapse:collapse;table-layout:fixed}.print-table th,.print-table td{border:1px solid #d9caca;padding:6px 4px;vertical-align:top}.print-table th{background:#f9e9e9;color:#7d1014}.print-table .person{width:20%;font-weight:bold}.print-table .off{background:#ffe9e9;color:#8b1116;font-weight:bold}.print-table .small{font-size:8px;color:#555;display:block;margin-top:3px}</style></head><body><div class="brand"><strong>GRUPO GVC DINIZ</strong><div>PORTAL DE GESTÃO · ADMINISTRATIVO</div></div><h2>'+esc(title)+'</h2><div class="meta">Jornada calculada automaticamente conforme as folgas cadastradas. Quando houver folga no sábado, expediente das 08h às 18h com 1h36 de intervalo, exceto Daiane, que sai às 17h24. Meta semanal: 42 horas.</div><table class="print-table"><thead><tr><th class="person">Colaborador / setor</th>'+days.map(d=>'<th>'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]+' '+fmtDate(d)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),350)<\\/script></body></html>');pop.document.close();
-}
-async function renderSchedule(){if(isAdministrativeGroup()){await renderAdministrativeSchedule();return}const end=addDays(scheduleWeekStart,6);$('weekTitle').textContent='Semana de '+fmtDate(scheduleWeekStart)+' a '+fmtDate(end);const [offResult,auxResult]=await Promise.all([sb.from('days_off').select('employee_id,off_date').gte('off_date',dateKey(scheduleWeekStart)).lte('off_date',dateKey(end)),sb.rpc('get_auxiliary_schedule',{p_group_id:groupId,p_store_id:storeId==='all'?null:storeId,p_week_start:dateKey(scheduleWeekStart)})]);if(offResult.error){$('scheduleContent').innerHTML='<p class="muted">'+esc(offResult.error.message)+'</p>';return}if(auxResult.error){$('scheduleContent').innerHTML='<p class="muted">Não foi possível validar a alocação dos auxiliares: '+esc(auxResult.error.message)+'</p>';return}scheduleOffs=offResult.data||[];const weekDays=Array.from({length:6},(_,i)=>addDays(scheduleWeekStart,i)),visible=currentStores(),auxRows=auxResult.data||[];let out='';for(const store of visible){const staff=staffForStore(store),storeAux=auxRows.filter(x=>x.store_id===store.id),auxRecord=auxiliaryFor(store),aux=storeAux.length?{id:storeAux[0].auxiliary_id,full_name:storeAux[0].auxiliary_name,role:'auxiliar',active:true,group_id:groupId,store_id:null}:auxRecord;out+='<h3 class="schedule-store">'+esc(store.name)+'</h3><div class="schedule-wrap"><table class="schedule-table"><thead><tr><th>Colaborador</th>'+weekDays.map(d=>'<th>'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]+' '+fmtDate(d)+'</th>').join('')+'</tr></thead><tbody>';const rows=staff.slice();if(aux)rows.push(aux);for(const emp of rows){const isAux=emp.role==='auxiliar';out+='<tr><td><b>'+esc(emp.full_name)+'</b><small class="muted" style="display:block">'+(emp.role==='gerente'?'Gerente':isAux?'Auxiliar':'Vendedor')+' · '+weeklyHours(emp)+'h na semana'+(weeklyHours(emp)!==42?' · ⚠ Conferir carga':'')+'</small></td>';for(const d of weekDays){const key=dateKey(d);if(d.getDay()===0){out+='<td><span class="shift shift-off">Descanso semanal</span></td>';continue}if(isAux){if(employeeOff(emp,d)){out+='<td><span class="shift shift-off"><b>FOLGA</b><small>Folga do auxiliar</small></span></td>';continue}const a=storeAux.find(x=>x.work_date===key);if(!a||!a.available){const other=auxRows.find(x=>x.auxiliary_id===emp.id&&x.work_date===key&&x.available);out+='<td><span class="shift"><b>'+(other?'Em cobertura na '+esc(stores.find(s=>s.id===other.store_id)?.name||'outra loja'):'Sem alocação')+'</b><small>'+(other?'Auxiliar alocado em outra loja':'Não há cobertura atribuída neste dia')+'</small></span></td>';continue}const sh=auxiliaryShift(a,d,staff,store);out+='<td><span class="shift shift-aux"><b>'+sh.html+'</b><small>'+esc(sh.sub||'')+'</small><small>'+(a.covered_employee_name?'Cobertura de '+esc(a.covered_employee_name):'Reforço na loja')+'</small></span></td>';continue}if(employeeOff(emp,d)){out+='<td><span class="shift shift-off">FOLGA</span></td>';continue}const sh=shiftFor(emp,d,staff,store);out+='<td><span class="shift '+(sh.off?'shift-off':'')+'">'+sh.html+'<small>'+esc(sh.sub||'')+'</small></span></td>'}out+='</tr>'}const manager=staff.find(e=>e.role==='gerente'),leader=leaderFor(store,staff);if(manager&&leader&&weekDays.some(d=>d.getDay()!==0&&employeeOff(manager,d)))out+='<tr><td colspan="8"><span class="shift shift-aux">Abertura e fechamento sob responsabilidade de '+esc(leader.full_name)+' na folga da gerência.</span></td></tr>';for(const d of weekDays){if(d.getDay()===0)continue;const key=dateKey(d),absent=staff.filter(e=>employeeOff(e,d));if(store.name.toLowerCase().includes('08')&&absent.length&&(d.getDay()!==6||absent.length>1)){out+='<tr><td colspan="8"><span class="shift shift-alert">Colaborador pendente – contratação ('+fmtDate(d)+'). Não há cobertura por auxiliar nesta loja.</span></td></tr>';continue}if(absent.length>1)out+='<tr><td colspan="8"><span class="shift shift-alert">Mais de uma ausência em '+fmtDate(d)+': '+absent.map(e=>esc(e.full_name)).join(', ')+'. Cobertura insuficiente; verificar substituição.</span></td></tr>';else if(absent.length===1&&d.getDay()!==6&&!storeAux.some(x=>x.work_date===key&&x.available&&x.covered_employee_id===absent[0].id))out+='<tr><td colspan="8"><span class="shift shift-alert">Sem auxiliar disponível para cobrir '+esc(absent[0].full_name)+' em '+fmtDate(d)+'.</span></td></tr>'}out+='</tbody></table></div>'}$('scheduleContent').innerHTML=out||'<p class="muted">Nenhuma loja encontrada para esta seleção.</p>'}
-function render(){ $('groupTabs').innerHTML=groups.map(g=>`<button class="tab ${g.id===groupId?'active':''}" data-group="${g.id}">${esc(g.name)}</button>`).join('');$('storeFilter').innerHTML='<option value="all">Todas as lojas do grupo</option>'+stores.filter(s=>s.group_id===groupId).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('storeFilter').value=isAdmin?(storeId==='all'||stores.some(s=>s.id===storeId&&s.group_id===groupId)?storeId:'all'):viewerStoreId;storeId=$('storeFilter').value;const allowed=new Set(currentStores().map(s=>s.id));const monthName=month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});$('monthTitle').textContent=monthName.charAt(0).toUpperCase()+monthName.slice(1);const first=new Date(month.getFullYear(),month.getMonth(),1),offset=(first.getDay()+6)%7,start=new Date(month.getFullYear(),month.getMonth(),1-offset);let html=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<div class="weekday">${d}</div>`).join('');for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=dateKey(d),items=daysOff.filter(x=>x.off_date===key&&x.employees&&(employeeVisible(x.employees))),sunday=d.getDay()===0;html+=`<div class="day ${d.getMonth()!==month.getMonth()?'out':''} ${key===dateKey(new Date())?'today':''}" data-date="${key}" title="${isAdmin?'Clique para marcar folga neste dia':''}"><div class="daynum">${d.getDate()}</div>${sunday?'<span class="off sunday-fixed">FOLGA</span>':''}${items.map(x=>`<button class="off" ${isAdmin?'data-del="'+x.id+'"':''} title="${isAdmin?'Clique para remover':'Folga registrada'}">${esc(x.employees.full_name)}${isAdmin?' ×':''}</button>`).join('')}${items.length||sunday?'':'<div class="empty">—</div>'}</div>`} $('calendar').innerHTML=html;renderSideNav();$('employeeCount').textContent=employees.filter(e=>employeeVisible(e)).length;$('offCount').textContent=daysOff.filter(x=>x.employees&&(allowed.has(x.employees.store_id)||x.employees.group_id===groupId)).length;renderPeople();if(!$('schedulePanel').classList.contains('hidden'))renderSchedule()}
-function renderSideNav(){
-  const groupOptions=groups.map(g=>'<option value="'+g.id+'" '+(g.id===groupId?'selected':'')+'>'+esc(g.name)+'</option>').join('');
-  const groupStores=stores.filter(s=>s.group_id===groupId&&(isAdmin||s.id===viewerStoreId));
-  const storeOptions='<option value="all" '+(storeId==='all'?'selected':'')+'>Todas as lojas do grupo</option>'+groupStores.map(s=>'<option value="'+s.id+'" '+(s.id===storeId?'selected':'')+'>'+esc(s.name)+'</option>').join('');
-  $('sideNav').innerHTML='<div class="nav-heading">Visualização</div>'+
-    '<div class="nav-select-row"><label for="navGroupSelect">Área</label><select id="navGroupSelect">'+groupOptions+'</select></div>'+
-    (isAdministrativeGroup()?'':'<div class="nav-select-row"><label for="navStoreSelect">Lojas</label><select id="navStoreSelect">'+storeOptions+'</select></div>')+
-    '<div class="nav-view-row"><button type="button" class="nav-topic '+(activeNavView==='calendar'?'active':'')+'" data-nav-view="calendar">Calendário de folgas</button>'+
-    '<button type="button" class="nav-topic '+(activeNavView==='schedule'?'active':'')+'" data-nav-view="schedule">Escala semanal</button></div>'+
-    '<div class="nav-current">'+(isAdministrativeGroup()?'Exibindo equipe administrativa':(storeId==='all'?'Exibindo todas as lojas de ':'Exibindo: ')+esc(groups.find(g=>g.id===groupId)?.name||''))+'</div>';
-}
-let activeNavView='calendar',activeNavStore=null;
-function renderPeople(){const ids=new Set(currentStores().map(s=>s.id));$('people').innerHTML=employees.filter(e=>employeeVisible(e)).map(e=>{const offs=daysOff.filter(x=>x.employee_id===e.id).sort((a,b)=>a.off_date.localeCompare(b.off_date));const byWeek={};offs.forEach(x=>(byWeek[weekKey(x.off_date)]??=[]).push(x));const alerts=Object.entries(byWeek).filter(([,a])=>a.length>1).map(([wk,a])=>`<span class="week-alert">Atenção: ${a.length} folgas na semana de ${wk.split('-').reverse().join('/')}</span>`).join('');const dates=offs.map(x=>String(Number(x.off_date.slice(8,10)))).join(', ');return `<div class="person"><div class="person-main"><b>${esc(e.full_name)}</b> <small class="muted">${esc(e.department||e.role)}${e.group_id===groupId?' · todas as lojas do grupo':' · '+esc(stores.find(s=>s.id===e.store_id)?.name||'')}</small><span class="off-summary">${dates?'Folgas no período: '+dates:'Sem folgas registradas no período.'}</span>${alerts}</div>${isAdmin?`<button class="danger person-actions" data-empdel="${e.id}">Desativar</button>`:''}</div>`}).join('')||'<p class="muted">Nenhum colaborador cadastrado nesta loja.</p>'}
-$('login').onclick=async()=>{const b=$('login');b.disabled=true;b.textContent='Entrando...';$('authMsg').textContent='';try{if(!sb)throw new Error('O componente de autenticação não carregou. Atualize a página ou tente outra rede.');const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(data.user)await start(data.user);else throw new Error('O acesso não foi confirmado. Tente novamente.')}catch(e){$('authMsg').textContent=e?.message||'Falha ao entrar. Tente novamente.'}finally{b.disabled=false;b.textContent='Entrar'}};
-// Cadastros públicos desativados: novos acessos são provisionados pelo administrador.
-$('provisionUsers').onclick=async()=>{if(!isAdmin)return;const password=prompt('Defina a senha inicial dos sete acessos. A senha será a mesma para todas as lojas:', 'Dmax2026');if(password===null)return;if(password.length<8)return msg('A senha precisa ter pelo menos 8 caracteres.',true);if(!confirm('Criar/atualizar os sete usuários de visualização com esta senha?'))return;$('provisionUsers').disabled=true;$('provisionUsers').textContent='Criando acessos...';const {data,error}=await sb.functions.invoke('provision-store-viewers',{body:{password}});$('provisionUsers').disabled=false;$('provisionUsers').textContent='Criar acessos das lojas';if(error)return msg('Falha ao criar os acessos: '+error.message,true);const failed=(data?.results||[]).filter(x=>x.status==='error');msg(failed.length?'Alguns acessos não foram criados. Verifique o retorno e os logs.':'Sete acessos de visualização criados/atualizados com sucesso.');if(data?.results)alert(data.results.map(x=>x.store+' — '+x.email+' — '+(x.status==='created'?'criado':x.status==='updated'?'atualizado':'erro')).join('\\n'))};
-$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};$('groupTabs').onclick=async e=>{let b=e.target.closest('[data-group]');if(!b)return;groupId=b.dataset.group;storeId='all';render()};$('storeFilter').onchange=e=>{storeId=e.target.value;render()};$('prev').onclick=async()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);await loadOffs();render()};$('next').onclick=async()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);await loadOffs();render()};
-
-function printShell(title,subtitle,body,orientation='portrait'){const w=window.open('','_blank');if(!w){msg('Permita a abertura de janelas para gerar a impressão.',true);return}w.document.open();w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4 '+orientation+';margin:12mm}*{box-sizing:border-box}body{font:10px/1.35 Arial,sans-serif;color:#222;margin:0}.brand{border-bottom:3px solid #a10f13;padding-bottom:8px;margin-bottom:12px}.brand strong{font-size:17px;color:#a10f13;letter-spacing:.4px}.brand div{font-size:10px;color:#555;margin-top:3px}.sheet{page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}h2{font-size:14px;color:#a10f13;margin:0 0 8px}.meta{font-size:9px;color:#555;margin-bottom:9px}.print-table{width:100%;border-collapse:collapse;table-layout:fixed}.print-table th,.print-table td{border:1px solid #d9caca;padding:5px 4px;vertical-align:top;overflow-wrap:anywhere}.print-table th{background:#f9e9e9;color:#7d1014;font-weight:700}.print-table .person{width:22%;font-weight:700}.print-table .off{background:#ffe9e9;color:#8b1116;font-weight:700}.print-table .rest{background:#f1f1f1;color:#555}.print-table .small{font-size:8px;color:#555;display:block;margin-top:2px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-day{border:1px solid #d9caca;border-radius:5px;min-height:76px;padding:5px}.cal-day.out{background:#f7f7f7;color:#aaa}.cal-day b{display:block;color:#a10f13;font-size:11px;margin-bottom:4px}.cal-off{display:block;background:#ffe9e9;color:#8b1116;padding:2px 4px;border-radius:3px;margin:2px 0;font-size:8px}.empty{color:#aaa;font-size:8px}.foot{margin-top:10px;color:#666;font-size:8px}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+body+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');w.document.close()}
-async function printMonthlyCalendar(){const pop=window.open('','_blank');if(!pop){msg('Permita a abertura de janelas para gerar a impressão.',true);return}pop.document.write('<p style="font:14px Arial;padding:20px">Preparando calendário para impressão...</p>');const first=new Date(month.getFullYear(),month.getMonth(),1),last=new Date(month.getFullYear(),month.getMonth()+1,0);const {data,error}=await sb.from('days_off').select('off_date,employees(id,full_name,store_id,group_id,role)').gte('off_date',dateKey(first)).lte('off_date',dateKey(last)).order('off_date');if(error){pop.close();msg('Não foi possível carregar as folgas: '+error.message,true);return}const visible=new Set(currentStores().map(s=>s.id)),offs=(data||[]).filter(x=>x.employees&&employeeVisible(x.employees));const title='Calendário de folgas — '+month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),storeNames=isAdministrativeGroup()?'ADMINISTRATIVO':currentStores().map(s=>s.name).join(' · ');const start=new Date(first);start.setDate(start.getDate()-((start.getDay()+6)%7));let cells='';for(let i=0;i<42;i++){const d=addDays(start,i),key=dateKey(d),items=offs.filter(x=>x.off_date===key);cells+='<div class="cal-day '+(d.getMonth()!==month.getMonth()?'out':'')+'"><b>'+d.getDate()+'</b>'+(d.getDay()===0?'<span class="cal-off">FOLGA</span>':'')+(items.length?items.map(x=>'<span class="cal-off">'+esc(x.employees.full_name)+'</span>').join(''):(d.getDay()===0?'':'<span class="empty">—</span>'))+'</div>'}const body='<section class="sheet"><div class="brand"><strong>GRUPO GVC DINIZ</strong><div>PORTAL DE GESTÃO · '+esc(storeNames)+'</div></div><h2>'+esc(title)+'</h2><div class="meta">Colaboradores que estão de folga em cada dia do mês.</div><div class="calendar-grid">'+['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'].map(x=>'<div style="text-align:center;font-weight:bold;color:#7d1014;padding:4px">'+x+'</div>').join('')+cells+'</div><div class="foot">Documento gerado pelo Portal de Gestão GVC Diniz.</div></section>';pop.document.open();pop.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4 portrait;margin:10mm}*{box-sizing:border-box}body{font:10px/1.35 Arial,sans-serif;color:#222}.brand{border-bottom:3px solid #a10f13;padding-bottom:8px;margin-bottom:12px}.brand strong{font-size:17px;color:#a10f13}.brand div{font-size:10px;color:#555;margin-top:3px}h2{font-size:14px;color:#a10f13}.meta{font-size:9px;color:#555;margin-bottom:9px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-day{border:1px solid #d9caca;border-radius:5px;min-height:78px;padding:5px}.cal-day.out{background:#f7f7f7;color:#aaa}.cal-day b{display:block;color:#a10f13;font-size:11px;margin-bottom:4px}.cal-off{display:block;background:#ffe9e9;color:#8b1116;padding:2px 4px;border-radius:3px;margin:2px 0;font-size:8px}.empty{color:#aaa;font-size:8px}.foot{margin-top:10px;color:#666;font-size:8px}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+body+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');pop.document.close()}
-async function printMonthlySchedule(){if(isAdministrativeGroup()){await printAdministrativeSchedule();return}const pop=window.open('','_blank');if(!pop){msg('Permita a abertura de janelas para gerar a impressão.',true);return}pop.document.write('<p style="font:14px Arial;padding:20px">Preparando escala mensal para impressão...</p>');const first=new Date(month.getFullYear(),month.getMonth(),1),last=new Date(month.getFullYear(),month.getMonth()+1,0),visible=currentStores();let pages='';const firstMonday=new Date(first);firstMonday.setDate(firstMonday.getDate()-((firstMonday.getDay()+6)%7));const lastMonday=new Date(last);lastMonday.setDate(lastMonday.getDate()-((lastMonday.getDay()+6)%7));for(const store of visible){for(let wk=new Date(firstMonday);wk<=lastMonday;wk=addDays(wk,7)){const days=Array.from({length:7},(_,i)=>addDays(wk,i));if(!days.some(d=>d.getMonth()===month.getMonth()))continue;const weekEnd=addDays(wk,6),[offResult,auxResult]=await Promise.all([sb.from('days_off').select('employee_id,off_date').gte('off_date',dateKey(wk)).lte('off_date',dateKey(weekEnd)),sb.rpc('get_auxiliary_schedule',{p_group_id:groupId,p_store_id:store.id,p_week_start:dateKey(wk)})]);if(offResult.error||auxResult.error){pop.close();msg('Falha ao validar a escala para impressão: '+(offResult.error?.message||auxResult.error?.message),true);return}scheduleWeekStart=new Date(wk);scheduleOffs=offResult.data||[];const auxRows=auxResult.data||[],staff=staffForStore(store).sort((a,b)=>({gerente:0,vendedor:1}[a.role]??2)-({gerente:0,vendedor:1}[b.role]??2)||a.full_name.localeCompare(b.full_name));let rows='';for(const emp of staff){let cells='';for(const d of days){const sh=shiftFor(emp,d,staff,store),isOff=sh.off;cells+='<td class="'+(isOff?(d.getDay()===0?'rest':'off'):'')+'">'+(isOff?(d.getDay()===0?'DSR':'FOLGA'):(esc(sh.html)+'<span class="small">'+esc(sh.sub||'')+'</span>'))+'</td>'}rows+='<tr><td class="person">'+esc(emp.full_name)+'<span class="small">'+(emp.role==='gerente'?'Gerente':'Vendedor')+'</span></td>'+cells+'</tr>'}const aux=auxRows.length?{id:auxRows[0].auxiliary_id,full_name:auxRows[0].auxiliary_name}:auxiliaryFor(store);if(aux){let cells='';for(const d of days){if(d.getDay()===0){cells+='<td class="rest">DSR</td>';continue}if(employeeOff({id:aux.id},d)){cells+='<td class="off">FOLGA<span class="small">Folga do auxiliar</span></td>';continue}const a=auxRows.find(x=>x.work_date===dateKey(d));if(!a||!a.available){const other=auxRows.find(x=>x.auxiliary_id===aux.id&&x.work_date===dateKey(d)&&x.available);cells+='<td>'+(other?'Em cobertura na '+esc(stores.find(s=>s.id===other.store_id)?.name||'outra loja'):'Sem alocação')+'<span class="small">'+(other?'Alocado em outra loja':'Sem cobertura atribuída')+'</span></td>';continue}const sh=auxiliaryShift(a,d,staff,store);cells+='<td>'+sh.html+'<span class="small">'+esc(sh.sub||'')+'</span><span class="small">'+(a.covered_employee_name?'Cobertura de '+esc(a.covered_employee_name):'Reforço na loja')+'</span></td>'}rows+='<tr><td class="person">'+esc(aux.full_name||aux.auxiliary_name)+'<span class="small">Auxiliar · '+weeklyHours(aux)+'h na semana'+(weeklyHours(aux)!==42?' · ⚠ Conferir carga':'')+'</span></td>'+cells+'</tr>'}for(const d of days){if(d.getDay()===0)continue;const absent=staff.filter(e=>employeeOff(e,d));if(absent.length>1)rows+='<tr><td colspan="8" class="off">Cobertura insuficiente em '+fmtDate(d)+': '+absent.map(e=>esc(e.full_name)).join(', ')+'.</td></tr>';else if(absent.length===1&&d.getDay()!==6&&!auxRows.some(x=>x.work_date===dateKey(d)&&x.available&&x.covered_employee_id===absent[0].id))rows+='<tr><td colspan="8" class="off">Sem auxiliar disponível para cobrir '+esc(absent[0].full_name)+' em '+fmtDate(d)+'.</td></tr>'}pages+='<section class="sheet"><div class="brand"><strong>GRUPO GVC DINIZ</strong><div>PORTAL DE GESTÃO · '+esc(store.name)+'</div></div><h2>Escala mensal — '+month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'</h2><div class="meta">Semana de '+fmtDate(wk)+' a '+fmtDate(weekEnd)+' · Horários, intervalos, folgas e alocação de auxiliar.</div><table class="print-table"><thead><tr><th class="person">Colaborador</th>'+days.map(d=>'<th>'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]+'<span class="small">'+fmtDate(d)+'</span></th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table><div class="foot">DSR = descanso semanal. Sábado: 08h às 14h, sem intervalo. A alocação dos auxiliares é calculada centralmente para todas as lojas do grupo.</div></section>'}}if(!pages){pop.close();msg('Não há colaboradores para imprimir nesta seleção.',true);return}pop.document.open();pop.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Escala mensal</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font:9px/1.3 Arial,sans-serif;color:#222;margin:0}.sheet{page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}.brand{border-bottom:3px solid #a10f13;padding-bottom:7px;margin-bottom:10px}.brand strong{font-size:16px;color:#a10f13}.brand div{font-size:9px;color:#555;margin-top:3px}h2{font-size:13px;color:#a10f13;margin:0 0 6px}.meta{font-size:8px;color:#555;margin-bottom:8px}.print-table{width:100%;border-collapse:collapse;table-layout:fixed}.print-table th,.print-table td{border:1px solid #d9caca;padding:5px 4px;vertical-align:top;overflow-wrap:anywhere}.print-table th{background:#f9e9e9;color:#7d1014}.print-table .person{width:18%;font-weight:700}.print-table .off{background:#ffe9e9;color:#8b1116;font-weight:700}.print-table .rest{background:#f1f1f1;color:#555}.print-table .small{font-size:7px;color:#555;display:block;margin-top:2px}.foot{margin-top:8px;color:#666;font-size:7px}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\\/script></body></html>');pop.document.close()}
-function setMainView(view){const schedule=view==='schedule';activeNavView=view;$('calendarPanel').classList.toggle('hidden',schedule);$('schedulePanel').classList.toggle('hidden',!schedule);if(schedule)renderSchedule();else loadOffs().then(()=>render());renderSideNav()}$('sideNav').onchange=e=>{
-  if(e.target.id==='navGroupSelect'){
-    groupId=e.target.value;storeId='all';$('storeFilter').value='all';render();
-    if(activeNavView==='schedule')renderSchedule();
-  }else if(e.target.id==='navStoreSelect'){
-    storeId=e.target.value;$('storeFilter').value=storeId;render();
-    if(activeNavView==='schedule')renderSchedule();
-  }
-};
-$('sideNav').onclick=e=>{
-  const b=e.target.closest('[data-nav-view]');if(!b)return;
-  setMainView(b.dataset.navView);
-  renderSideNav();
-};$('weekPrev').onclick=()=>{scheduleWeekStart=addDays(scheduleWeekStart,-7);renderSchedule()};$('weekNext').onclick=()=>{scheduleWeekStart=addDays(scheduleWeekStart,7);renderSchedule()};$('refreshSchedule').onclick=renderSchedule;$('printCalendar').onclick=printMonthlyCalendar;$('printSchedule').onclick=printMonthlySchedule;
-$('manageBtn').onclick=()=>{if(!isAdmin)return;$('manage').classList.toggle('hidden');$('manageBtn').textContent=$('manage').classList.contains('hidden')?'Gerenciar equipe':'Fechar gerenciamento'};
-$('addEmployee').onclick=async()=>{let name=$('newName').value.trim(),scope=$('newScope').value,sid=storeId==='all'?currentStores()[0]?.id:storeId;if(!name)return msg('Informe o nome do colaborador.',true);if(scope==='store'&&!sid)return msg('Selecione uma loja.',true);let payload={full_name:name,role:$('newRole').value,active:true,...(scope==='group'?{group_id:groupId,store_id:null}:{store_id:sid,group_id:null})};let {error}=await sb.from('employees').insert(payload);if(error)return msg(error.message,true);$('newName').value='';await load();msg(scope==='group'?'Colaborador vinculado a todas as lojas do grupo.':'Colaborador cadastrado na loja.')};
-$('people').onclick=async e=>{let b=e.target.closest('[data-empdel]');if(!b||!confirm('Desativar este colaborador?'))return;let {error}=await sb.from('employees').update({active:false}).eq('id',b.dataset.empdel);if(error)return msg(error.message,true);await load()};
-$('addOff').onclick=async()=>{
- let list=employees.filter(e=>employeeVisible(e));
- if(!list.length)return msg('Cadastre colaboradores antes de marcar folgas.',true);
- let d=prompt('Data da folga (AAAA-MM-DD):',`${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,'0')}-01`);
- if(!d)return;
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(d)||Number.isNaN(new Date(d+'T12:00:00').getTime()))return msg('Data inválida. Use AAAA-MM-DD.',true);
- let id=prompt('Digite o número do colaborador da lista:\\n'+list.map((e,i)=>`${i+1}. ${e.full_name} — ${e.group_id===groupId?'Equipe do grupo':(stores.find(s=>s.id===e.store_id)?.name||'')}`).join('\\n'));
- let emp=list[Number(id)-1];if(!emp)return msg('Número inválido.',true);
- let sameWeek=weekOffs(emp.id,d);
- if(sameWeek.length)return msg(emp.full_name+' já possui folga nesta semana ('+sameWeek.map(x=>x.off_date.split('-').reverse().join('/')).join(', ')+'). Não é permitido marcar uma segunda folga na mesma semana.',true);
- const {error}=await sb.from('days_off').insert({employee_id:emp.id,off_date:d});
- if(error)return msg(error.message,true);
- scheduleWeekStart=new Date(d+'T12:00:00');scheduleWeekStart.setDate(scheduleWeekStart.getDate()-((scheduleWeekStart.getDay()+6)%7));
- await loadOffs();render();if(activeNavView==='schedule')await renderSchedule();
- msg('Folga registrada para '+emp.full_name+'. Escala recalculada para a semana correspondente.');
-};
-$('calendar').onclick=async e=>{
- let b=e.target.closest('[data-del]');
- if(b&&isAdmin){
-  if(!confirm('Remover esta folga?'))return;
-  const {error}=await sb.from('days_off').delete().eq('id',b.dataset.del);
-  if(error)return msg(error.message,true);
-  await loadOffs();render();
-  if(activeNavView==='schedule')await renderSchedule();
-  msg('Folga removida e escala recalculada.');return;
- }
- if(!isAdmin)return;
- let day=e.target.closest('[data-date]');if(!day)return;
- let d=day.dataset.date,list=employees.filter(emp=>employeeVisible(emp));
- if(!list.length)return msg('Cadastre colaboradores antes de marcar folgas.',true);
- let already=daysOff.filter(x=>x.off_date===d).map(x=>x.employee_id);
- let available=list.filter(emp=>!already.includes(emp.id));
- if(!available.length)return msg('Todos os colaboradores desta seleção já têm folga registrada neste dia.',true);
- let id=prompt('Marcar folga em '+d.split('-').reverse().join('/')+'.\\nDigite o número do colaborador:\\n'+available.map((emp,i)=>`${i+1}. ${emp.full_name} — ${emp.group_id===groupId?'Equipe do grupo':(stores.find(s=>s.id===emp.store_id)?.name||'')}`).join('\\n'));
- if(!id)return;
- let emp=available[Number(id)-1];if(!emp)return msg('Número inválido.',true);
- let sameWeek=weekOffs(emp.id,d);
- if(sameWeek.length)return msg(emp.full_name+' já possui folga nesta semana ('+sameWeek.map(x=>x.off_date.split('-').reverse().join('/')).join(', ')+'). Não é permitido marcar uma segunda folga na mesma semana.',true);
- const {error}=await sb.from('days_off').insert({employee_id:emp.id,off_date:d});
- if(error)return msg(error.message,true);
- scheduleWeekStart=new Date(d+'T12:00:00');scheduleWeekStart.setDate(scheduleWeekStart.getDate()-((scheduleWeekStart.getDay()+6)%7));
- await loadOffs();render();
- if(activeNavView==='schedule')await renderSchedule();
- msg('Folga registrada para '+emp.full_name+'. Escala recalculada para a semana correspondente.');
-};
-check();
-</script></body></html>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="mark">G</div><div><b>GVC DINIZ</b><small>PORTAL DE GESTÃO</small></div></div>
+ <nav class="nav">
+  <div class="navlabel">VISÃO GERAL</div>
+  <button class="active"><span class="ico">▦</span>Visão geral</button>
+  <div class="navlabel">OPERAÇÃO</div>
+  <button><span class="ico">▣</span>Calendário de folgas</button>
+  <button><span class="ico">◷</span>Escala semanal</button>
+  <button><span class="ico">♙</span>Equipe</button>
+  <div class="navlabel">GESTÃO</div>
+  <button><span class="ico">⌂</span>Lojas e unidades</button>
+  <button><span class="ico">⚙</span>Configurações</button>
+ </nav>
+ <div class="sidefoot">Grupo GVC Diniz<br>Ambiente de demonstração · Layout A + B</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb"><span class="mobilemenu">☰ &nbsp;</span>Portal GVC &nbsp; / &nbsp; <b>Visão geral</b></div><div class="topright"><span class="pill">Itabuna ▾</span><span class="pill">30 dez 2026</span><div class="avatar">A</div></div></header>
+ <div class="content">
+  <div class="heading"><div><h1>Visão geral</h1><p>Acompanhe a operação e as principais informações das unidades.</p></div><div class="actions"><button class="btn">↗ Exportar</button><button class="btn primary">＋ Nova folga</button></div></div>
+  <div class="notice">Prévia visual: indicadores, nomes e datas abaixo são ilustrativos. Esta página não consulta nem altera o banco de dados de produção.</div>
+  <section class="kpis">
+   <div class="kpi"><div class="kpihead">Lojas acompanhadas <span class="kpiicon">⌂</span></div><div class="value">04</div><div class="sub">Unidades do grupo selecionado</div></div>
+   <div class="kpi"><div class="kpihead">Colaboradores <span class="kpiicon">♙</span></div><div class="value">12</div><div class="sub">Equipe cadastrada · exemplo</div></div>
+   <div class="kpi"><div class="kpihead">Folgas nesta semana <span class="kpiicon">◷</span></div><div class="value">06</div><div class="sub">Registros demonstrativos</div></div>
+   <div class="kpi"><div class="kpihead">Escalas organizadas <span class="kpiicon">✓</span></div><div class="value">100%</div><div class="sub">Indicador ilustrativo</div></div>
+  </section>
+  <section class="dashboard">
+   <div class="panel"><div class="panelhead"><h2>Calendário de folgas</h2><button class="link">Abrir calendário →</button></div><div class="calendarhead"><button class="btn">‹</button><strong>Janeiro 2027</strong><button class="btn">›</button></div>
+    <div class="calgrid"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
+    <i class="day muted">27</i><i class="day muted">28</i><i class="day muted">29</i><i class="day muted">30</i><i class="day muted">31</i><i class="day">1</i><i class="day">2</i>
+    <i class="day off">3</i><i class="day">4</i><i class="day off">5</i><i class="day">6</i><i class="day">7</i><i class="day off">8</i><i class="day">9</i>
+    <i class="day off">10</i><i class="day">11</i><i class="day">12</i><i class="day">13</i><i class="day off">14</i><i class="day">15</i><i class="day">16</i>
+    <i class="day off">17</i><i class="day">18</i><i class="day">19</i><i class="day">20</i><i class="day">21</i><i class="day off">22</i><i class="day">23</i>
+    <i class="day off">24</i><i class="day">25</i><i class="day">26</i><i class="day">27</i><i class="day off">28</i><i class="day">29</i><i class="day">30</i>
+    <i class="day off">31</i></div><div class="legend"><span><i class="dot"></i>Folga cadastrada</span><span><i class="dot gray"></i>Dia sem registro</span></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h2>Resumo da escala administrativa</h2><button class="link">Ver escala →</button></div>
+    <table class="schedule"><thead><tr><th>COLABORADOR</th><th>SETOR</th><th>SITUAÇÃO</th></tr></thead><tbody>
+    <tr><td><div class="person"><span class="initial">M</span><span>Marcos<div class="role">Laboratório</div></span></div></td><td>Lab.</td><td><span class="status">Trabalhando</span></td></tr>
+    <tr><td><div class="person"><span class="initial">J</span><span>João<div class="role">Estoque e marketing</div></span></div></td><td>Estoque</td><td><span class="status">Trabalhando</span></td></tr>
+    <tr><td><div class="person"><span class="initial">L</span><span>Leandro<div class="role">Estoque de lentes</div></span></div></td><td>Lentes</td><td><span class="status off">Folga</span></td></tr>
+    <tr><td><div class="person"><span class="initial">D</span><span>Daiane<div class="role">RH</div></span></div></td><td>RH</td><td><span class="status">Trabalhando</span></td></tr>
+    </tbody></table>
+   </div>
+  </section>
+  <section class="bottom">
+   <div class="panel"><div class="panelhead"><h2>Ações rápidas</h2></div><div class="quick"><button>＋ Cadastrar folga<small>Registrar ausência de colaborador</small></button><button>▤ Consultar escala<small>Visualizar horários da semana</small></button><button>♙ Gerenciar equipe<small>Consultar colaboradores</small></button><button>⌂ Selecionar unidade<small>Alternar grupo ou loja</small></button></div></div>
+   <div class="panel"><div class="panelhead"><h2>Pontos de atenção</h2><button class="link">Ver todos</button></div>
+    <div class="alertrow"><span class="alertico">!</span><div><b>Conferir cobertura de folgas</b><small>Exemplo de aviso operacional · Loja 01</small></div></div>
+    <div class="alertrow"><span class="alertico">◷</span><div><b>Escala da próxima semana</b><small>Exemplo de lembrete de planejamento</small></div></div>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+</body></html>
