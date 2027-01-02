@@ -63,6 +63,11 @@ body{background:#f3f4f6;color:#202124;font-family:Inter,"Segoe UI",Arial,sans-se
 .schedule th{font-size:9px;letter-spacing:.5px;color:#9297a0}.schedule td{font-size:10px;color:#555b64;border-color:#f0f1f3}.person{color:#30353d}.initial{background:#f0f1f3;color:#535963}.role{color:#9398a0}.status{font-size:9px}.quick button{border-radius:7px;border-color:#e8e9ec;font-size:11px;padding:12px;color:#363b43}.quick button:hover{border-color:#d9b5b7;background:#fdfafa}.quick small{font-size:9px;color:#90959e}.alertrow{border-color:#eff0f2}.alertrow b{font-size:10px;color:#41464e}.alertrow small{font-size:9px;color:#9297a0}.alertico{border:1px solid #f0e5d2;border-radius:7px}
 @media(max-width:1000px){.app{grid-template-columns:220px 1fr}.content{padding:24px 20px}.top{padding:0 20px}}
 @media(max-width:680px){.side{display:none}.top{padding:0 14px}.content{padding:20px 13px}.hero{padding:18px;border-radius:10px}.hero h2{font-size:17px}.heading h1{font-size:23px}.kpis{gap:8px}.kpi{padding:12px}.value{font-size:23px}.panel{padding:14px}.dashboard,.bottom{display:block}.panel{margin-bottom:11px}}
+
+.navlink{display:flex;align-items:center;gap:12px;color:#b9bec5;text-decoration:none;border-radius:8px;padding:12px 13px;font-size:12px}.navlink:hover{background:#ffffff0d;color:#fff}
+.lens-intro{display:flex;align-items:center;gap:14px;margin:30px 0 16px}.lens-symbol{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#f7e9e9;color:#a10f13;font-size:23px}.lens-intro h2{margin:0;font-size:21px;color:#252a31}.lens-intro p{margin:3px 0 0;color:#858b94;font-size:11px}
+.lens-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 15px}.lens-field label{display:block;font-size:10px;font-weight:750;color:#555b64;margin-bottom:6px}.lens-field input,.lens-field select{width:100%;height:39px;border:1px solid #dfe2e6;border-radius:7px;padding:0 10px;background:#fff;color:#424750;font-size:12px}.lens-checks{display:flex;flex-wrap:wrap;gap:10px 17px;margin:16px 0}.lens-checks label{display:flex;align-items:center;gap:6px;font-size:11px;color:#4d535c}.lens-checks input{accent-color:#a10f13;width:15px;height:15px}.lens-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.lens-actions small{color:#858b94;font-size:10px}.lens-table-wrap{overflow:auto;border:1px solid #e7e8eb;border-radius:8px}.lens-table{border-collapse:collapse;width:100%;min-width:1050px;font-size:11px}.lens-table th{background:#a10f13;color:white;text-align:left;padding:12px 10px;white-space:nowrap}.lens-table td{padding:15px 10px;border-bottom:1px solid #eff0f2;color:#646a73}.lens-empty{text-align:center!important;padding:32px!important;color:#858b94!important}.lens-empty b{display:block;color:#343941;font-size:12px;margin-bottom:4px}
+@media(max-width:760px){.lens-filters{grid-template-columns:1fr 1fr}.lens-intro{margin-top:23px}.lens-actions{align-items:flex-start;flex-direction:column}}@media(max-width:460px){.lens-filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -76,7 +81,7 @@ body{background:#f3f4f6;color:#202124;font-family:Inter,"Segoe UI",Arial,sans-se
   <button><span class="ico">▣</span>Calendário de folgas</button>
   <button><span class="ico">◷</span>Escala semanal</button>
   <button><span class="ico">♙</span>Equipe</button>
-  <div class="navlabel">GESTÃO</div>
+  <div class="navlabel">FERRAMENTAS COMERCIAIS</div><a class="navlink" href="#tabela-lentes"><span class="ico">◉</span>Tabela de lentes</a><div class="navlabel">GESTÃO</div>
   <button><span class="ico">⌂</span>Lojas e unidades</button>
   <button><span class="ico">⚙</span>Configurações</button>
  </nav>
@@ -138,6 +143,22 @@ body{background:#f3f4f6;color:#202124;font-family:Inter,"Segoe UI",Arial,sans-se
    <div class="panel"><div class="panelhead"><h2>Pontos de atenção</h2><button class="link">Ver todos</button></div>
     <div class="alertrow"><span class="alertico">!</span><div><b>Conferir cobertura de folgas</b><small>Exemplo de aviso operacional · Loja 01</small></div></div>
     <div class="alertrow"><span class="alertico">◷</span><div><b>Escala da próxima semana</b><small>Exemplo de lembrete de planejamento</small></div></div>
+   </div>
+  </section>
+
+  <section id="tabela-lentes">
+   <div class="lens-intro"><div class="lens-symbol">◉</div><div><h2>Tabela comercial de lentes</h2><p>Consulte especificações, disponibilidade e condições comerciais em um só lugar.</p></div></div>
+   <div class="panel"><div class="panelhead"><h2>Filtros de consulta</h2><span class="sub">Encontre a lente por característica ou fornecedor</span></div>
+    <div class="lens-filters">
+     <div class="lens-field"><label>Produto</label><input placeholder="Nome ou descrição da lente"></div><div class="lens-field"><label>Código</label><input placeholder="Código do produto"></div><div class="lens-field"><label>Disponibilidade esférica</label><input placeholder="Ex.: -6,00 a +4,00"></div>
+     <div class="lens-field"><label>Disponibilidade cilíndrica</label><input placeholder="Ex.: -2,00"></div><div class="lens-field"><label>Fornecedor</label><select><option>Todos os fornecedores</option></select></div><div class="lens-field"><label>Índice de refração</label><select><option>Todos os índices</option><option>1.50</option><option>1.56</option><option>1.59</option><option>1.60</option><option>1.67</option><option>1.74</option></select></div>
+     <div class="lens-field"><label>Diâmetro</label><select><option>Todos os diâmetros</option></select></div><div class="lens-field"><label>Ordenar por</label><select><option>Produto</option><option>Código</option><option>Índice de refração</option><option>Preço menor para maior</option><option>Preço maior para menor</option><option>Custo menor para maior</option><option>Disponibilidade cilíndrica</option><option>Disponibilidade esférica</option></select></div><div class="lens-field"><label>Tipo de lente</label><select><option>Todos os tipos</option><option>Visão simples (VS)</option><option>Multifocal (MF)</option><option>Bloco (BF)</option><option>Ocupacional</option></select></div>
+    </div>
+    <div class="lens-checks"><label><input type="checkbox"> VS</label><label><input type="checkbox"> MF</label><label><input type="checkbox"> BF</label><label><input type="checkbox"> Tratamento</label><label><input type="checkbox"> Ocupacionais</label><label><input type="checkbox"> Escurece ao sol</label><label><input type="checkbox"> Polarizada</label><label><input type="checkbox"> Filtro azul</label></div>
+    <div class="lens-actions"><small>Filtros serão conectados à base comercial após a importação dos dados.</small><div><button class="btn">Limpar filtros</button> <button class="btn primary">Filtrar lentes</button></div></div>
+   </div>
+   <div class="panel" style="margin-top:14px"><div class="panelhead"><div><h2>Resultado da consulta</h2><div class="sub">Especificações técnicas e valores comerciais</div></div><span class="pill">Base não importada</span></div>
+    <div class="lens-table-wrap"><table class="lens-table"><thead><tr><th>Código</th><th>Tipo</th><th>Produto</th><th>I.R.</th><th>Cor</th><th>Altura</th><th>Esférico</th><th>Cilíndrico</th><th>Adição</th><th>Custo</th><th>Preço</th><th>Ø</th><th>Pz</th><th>Fornecedor</th></tr></thead><tbody><tr><td class="lens-empty" colspan="14"><b>Aguardando importação da tabela comercial</b>Os filtros e as colunas já estão estruturados. Os produtos e preços reais serão inseridos a partir da sua base atual.</td></tr></tbody></table></div>
    </div>
   </section>
  </div>
